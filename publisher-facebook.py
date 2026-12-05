@@ -38,7 +38,7 @@ def due(s):
     t = now()
     count = s['count'] if s['day'] == t.date().isoformat() else 0
     minute = t.hour * 60 + t.minute
-    slots = [14*60, 20*60] if daily_limit() == 2 else [20*60]
+    slots = [17*60, 21*60] if daily_limit() == 2 else [21*60]
     return minute <= 23*60+55 and count < sum(minute >= slot for slot in slots)
 
 if '--plan' in sys.argv:
