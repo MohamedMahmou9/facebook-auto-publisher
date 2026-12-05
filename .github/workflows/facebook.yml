@@ -1,0 +1,67 @@
+name: Facebook Auto Publisher
+run-name: Facebook - ${{ inputs.mode || 'auto' }}
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Preview, publish one Reel, or check automatic schedule'
+        type: choice
+        default: fb_preview
+        options:
+          - fb_preview
+          - fb_publish
+          - auto
+permissions:
+  contents: write
+concurrency:
+  group: facebook-standalone
+  cancel-in-progress: false
+jobs:
+  facebook:
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.FB_AUTO_ENABLED == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout latest state
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check publishing slot
+        id: plan
+        env:
+          MODE: ${{ inputs.mode || 'auto' }}
+          FB_ENABLED: ${{ vars.FB_AUTO_ENABLED }}
+          FB_DAILY_LIMIT: ${{ vars.FB_DAILY_LIMIT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile publisher-facebook.py
+          python -u publisher-facebook.py --plan
+          grep -Eq '^fb_run=(true|false)$' "$GITHUB_OUTPUT"
+      - name: Install libraries
+        if: ${{ steps.plan.outputs.fb_run == 'true' }}
+        run: python -m pip install --quiet google-api-python-client google-auth requests
+      - name: Process Facebook Reel
+        if: ${{ steps.plan.outputs.fb_run == 'true' }}
+        env:
+          MODE: ${{ inputs.mode || 'auto' }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          GOOGLE_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          FB_API_VERSION: ${{ vars.FB_API_VERSION }}
+          FB_DAILY_LIMIT: ${{ vars.FB_DAILY_LIMIT }}
+          FB_CAPTION: ${{ vars.FB_CAPTION }}
+          FB_HASHTAGS: ${{ vars.FB_HASHTAGS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u publisher-facebook.py
+          case "$MODE" in
+            fb_preview) grep -qx 'result=preview' "$GITHUB_OUTPUT" ;;
+            fb_publish) grep -qx 'result=published' "$GITHUB_OUTPUT" ;;
+            auto) grep -Eq '^result=(published|skipped_daily_limit|skipped_empty)$' "$GITHUB_OUTPUT" ;;
+            *) exit 1 ;;
+          esac
