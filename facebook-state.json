@@ -1,13 +1,10 @@
 {
   "used": [
-    "8444cd5751ed6b31f6b4c434ae5cc9efa2e6e087ed2531788cdc0013fd44359f"
+    "8444cd5751ed6b31f6b4c434ae5cc9efa2e6e087ed2531788cdc0013fd44359f",
+    "aac557c74829a0998417967acf4449fc72c80065cf006f2e9478109249418198"
   ],
-  "last": "8444cd5751ed6b31f6b4c434ae5cc9efa2e6e087ed2531788cdc0013fd44359f",
-  "day": "2026-12-05",
+  "last": "aac557c74829a0998417967acf4449fc72c80065cf006f2e9478109249418198",
+  "day": "2026-12-07",
   "count": 1,
-  "pending": {
-    "fingerprint": "aac557c74829a0998417967acf4449fc72c80065cf006f2e9478109249418198",
-    "day": "2026-12-07",
-    "new_cycle": false
-  }
+  "pending": null
 }
