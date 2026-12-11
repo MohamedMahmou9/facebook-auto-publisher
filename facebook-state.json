@@ -1,5 +1,6 @@
 {
   "used": [
+    "0d899e9710635075eb3b0fa5d6dda2a2911fa88649418f9687dd4e4fec1a2a2d",
     "2004d8e9e12971f106a5e00228167eb901d9a2bbf0ae2cfbdfb2275aefbe6225",
     "507e522b34f8b7a9f5b37491f3bd4ddc1aaf8130e690d569252f666a00b044a7",
     "535d1e6916a26cad4254139e174a1ef47d95ed2388348f8c839c9a405eb9b2ae",
@@ -11,12 +12,8 @@
     "bef9dc6a85c41a2c00341bb74701c3fc4863013eca835bf1481aa79a42c2daa5",
     "e2fc8dc2df04bb973ca06dadc75128c45e7db28e21b6f2897cc7a034e69c123c"
   ],
-  "last": "535d1e6916a26cad4254139e174a1ef47d95ed2388348f8c839c9a405eb9b2ae",
+  "last": "0d899e9710635075eb3b0fa5d6dda2a2911fa88649418f9687dd4e4fec1a2a2d",
   "day": "2026-12-11",
-  "count": 1,
-  "pending": {
-    "fingerprint": "0d899e9710635075eb3b0fa5d6dda2a2911fa88649418f9687dd4e4fec1a2a2d",
-    "day": "2026-12-11",
-    "new_cycle": false
-  }
+  "count": 2,
+  "pending": null
 }
