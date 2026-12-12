@@ -15,5 +15,9 @@
   "last": "0d899e9710635075eb3b0fa5d6dda2a2911fa88649418f9687dd4e4fec1a2a2d",
   "day": "2026-12-11",
   "count": 2,
-  "pending": null
+  "pending": {
+    "fingerprint": "6b9163bf8a02761823607d3b5235b0a2d1873715e7c8c1f762065974b2b36272",
+    "day": "2026-12-12",
+    "new_cycle": false
+  }
 }
