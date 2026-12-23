@@ -16,9 +16,13 @@
   "last": "6b9163bf8a02761823607d3b5235b0a2d1873715e7c8c1f762065974b2b36272",
   "day": "2026-12-12",
   "count": 1,
-  "pending": {
-    "fingerprint": "62eb3a28e20f27eceebd4b94e051b8d6d3ecf9cccbf346d72d166d7a41954240",
-    "day": "2026-12-12",
-    "new_cycle": false
-  }
+  "pending": null,
+  "unconfirmed": [
+    {
+      "fingerprint": "62eb3a28e20f27eceebd4b94e051b8d6d3ecf9cccbf346d72d166d7a41954240",
+      "day": "2026-12-12",
+      "new_cycle": false,
+      "reason": "Publication not confirmed; excluded to prevent duplicate posting"
+    }
+  ]
 }
