@@ -100,11 +100,13 @@ while True:
     files.extend(r.get('files',[]))
     cursor = r.get('nextPageToken')
     if not cursor: break
-videos = [v for v in files if v['name'].lower().endswith('.mp4')]
-if not videos:
-    output('result','skipped_empty'); sys.exit(0)
 def fingerprint(v):
     return hashlib.sha256(v['id'].encode('utf-8')).hexdigest()
+
+quarantined = {p['fingerprint'] for p in s.get('unconfirmed', [])}
+videos = [v for v in files if v['name'].lower().endswith('.mp4') and fingerprint(v) not in quarantined]
+if not videos:
+    output('result','skipped_empty'); sys.exit(0)
 
 used = set(s['used']) & {fingerprint(v) for v in videos}
 available = [v for v in videos if fingerprint(v) not in used]
@@ -145,7 +147,18 @@ with tempfile.TemporaryDirectory() as td:
     result = check(requests.post(endpoint,headers=headers,data={'video_id':vid,'upload_phase':'finish','video_state':'PUBLISHED','description':caption},timeout=60))
     if result.get('success') is not True: raise SystemExit('Facebook publish request not confirmed')
     for _ in range(30):
-        status = check(requests.get(base+'/'+vid,headers=headers,params={'fields':'status'},timeout=20)).get('status',{})
+        try:
+            status = check(requests.get(base+'/'+vid,headers=headers,params={'fields':'status'},timeout=20)).get('status',{})
+        except requests.RequestException:
+            print('Status check temporarily unavailable; retrying')
+            time.sleep(10)
+            continue
+        except RuntimeError as exc:
+            if 'code 100,' not in str(exc):
+                raise
+            print('Video status not yet accessible (Meta code 100); retrying')
+            time.sleep(10)
+            continue
         phase = status.get('publishing_phase',{}).get('status')
         print('Facebook publishing phase:',phase)
         if phase == 'complete': break
