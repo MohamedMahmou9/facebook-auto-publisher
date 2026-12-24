@@ -34,9 +34,15 @@ def daily_limit():
         raise SystemExit('FB_DAILY_LIMIT must be 1 or 2')
     return n
 
+def effective_count(s, day):
+    confirmed = s['count'] if s['day'] == day else 0
+    reserved = sum(p.get('slot_reserved') is True and p.get('day') == day
+                   for p in s.get('unconfirmed', []))
+    return confirmed + reserved
+
 def due(s):
     t = now()
-    count = s['count'] if s['day'] == t.date().isoformat() else 0
+    count = effective_count(s, t.date().isoformat())
     minute = t.hour * 60 + t.minute
     slots = [17*60, 21*60] if daily_limit() == 2 else [21*60]
     return minute <= 23*60+55 and count < sum(minute >= slot for slot in slots)
@@ -56,21 +62,37 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseDownload
 
 s = load()
-if s.get('pending'):
-    raise SystemExit('Unresolved Facebook publication. Verify the last publication in Meta Business Suite before clearing pending.')
 if MODE not in ('auto', 'fb_preview', 'fb_publish'):
     raise SystemExit('Invalid Facebook mode')
-if MODE == 'auto' and not due(s):
-    output('result', 'skipped_daily_limit')
-    sys.exit(0)
-if MODE == 'fb_publish' and s['day'] == now().date().isoformat() and s['count'] >= daily_limit():
-    output('result', 'skipped_daily_limit')
-    sys.exit(0)
 
 def save(message):
     STATE.write_text(json.dumps(s, ensure_ascii=False, indent=2) + '\n')
     for args in [('config','user.name','github-actions[bot]'), ('config','user.email','41898282+github-actions[bot]@users.noreply.github.com'), ('add',str(STATE)), ('commit','-m',message), ('push','origin','HEAD:main')]:
         subprocess.run(['git', *args], check=True)
+
+def quarantine_pending(reason):
+    pending = s.get('pending')
+    if not pending:
+        return
+    entry = dict(pending, reason=reason, slot_reserved=True)
+    records = s.setdefault('unconfirmed', [])
+    if not any(p.get('fingerprint') == entry['fingerprint'] for p in records):
+        records.append(entry)
+    s['pending'] = None
+    save('Quarantine unconfirmed Facebook Reel and reserve slot')
+    print('::warning::Facebook publication unconfirmed; video excluded and daily slot reserved')
+
+# A cancelled or interrupted run may leave a checkpoint. Never resend it.
+# Preview is read-only, so it does not recover or change publication state.
+if s.get('pending') and MODE != 'fb_preview':
+    quarantine_pending('Recovered unresolved publication from previous run')
+
+if MODE == 'auto' and not due(s):
+    output('result', 'skipped_daily_limit')
+    sys.exit(0)
+if MODE == 'fb_publish' and effective_count(s, now().date().isoformat()) >= daily_limit():
+    output('result', 'skipped_daily_limit')
+    sys.exit(0)
 
 page = os.environ['FB_PAGE_ID'].strip()
 token = os.environ['FB_PAGE_ACCESS_TOKEN'].strip()
@@ -104,6 +126,8 @@ def fingerprint(v):
     return hashlib.sha256(v['id'].encode('utf-8')).hexdigest()
 
 quarantined = {p['fingerprint'] for p in s.get('unconfirmed', [])}
+if s.get('pending'):
+    quarantined.add(s['pending']['fingerprint'])
 videos = [v for v in files if v['name'].lower().endswith('.mp4') and fingerprint(v) not in quarantined]
 if not videos:
     output('result','skipped_empty'); sys.exit(0)
@@ -140,31 +164,36 @@ with tempfile.TemporaryDirectory() as td:
         result = check(requests.post(uri,headers={'Authorization':'OAuth '+token,'offset':'0','file_size':str(filename.stat().st_size),'Content-Type':'application/octet-stream'},data=f,timeout=240,allow_redirects=False))
     if result.get('success') is not True: raise SystemExit('Facebook upload not confirmed')
     day = now().date().isoformat()
-    if MODE == 'auto' and not due(s):
+    if (MODE == 'auto' and not due(s)) or effective_count(s, day) >= daily_limit():
         output('result','skipped_daily_limit'); sys.exit(0)
     s['pending'] = dict(fingerprint=fingerprint(v),day=day,new_cycle=new_cycle)
     save('Checkpoint before Facebook publication')
-    result = check(requests.post(endpoint,headers=headers,data={'video_id':vid,'upload_phase':'finish','video_state':'PUBLISHED','description':caption},timeout=60))
-    if result.get('success') is not True: raise SystemExit('Facebook publish request not confirmed')
-    for _ in range(30):
-        try:
-            status = check(requests.get(base+'/'+vid,headers=headers,params={'fields':'status'},timeout=20)).get('status',{})
-        except requests.RequestException:
-            print('Status check temporarily unavailable; retrying')
+    try:
+        result = check(requests.post(endpoint,headers=headers,data={'video_id':vid,'upload_phase':'finish','video_state':'PUBLISHED','description':caption},timeout=60))
+        if result.get('success') is not True: raise SystemExit('Facebook publish request not confirmed')
+        for _ in range(30):
+            try:
+                status = check(requests.get(base+'/'+vid,headers=headers,params={'fields':'status'},timeout=20)).get('status',{})
+            except requests.RequestException:
+                print('Status check temporarily unavailable; retrying')
+                time.sleep(10)
+                continue
+            except RuntimeError as exc:
+                if 'code 100,' not in str(exc):
+                    raise
+                print('Video status not yet accessible (Meta code 100); retrying')
+                time.sleep(10)
+                continue
+            phase = status.get('publishing_phase',{}).get('status')
+            print('Facebook publishing phase:',phase)
+            if phase == 'error' or status.get('video_status') == 'error': raise SystemExit('Facebook processing failed')
+            if phase == 'complete': break
             time.sleep(10)
-            continue
-        except RuntimeError as exc:
-            if 'code 100,' not in str(exc):
-                raise
-            print('Video status not yet accessible (Meta code 100); retrying')
-            time.sleep(10)
-            continue
-        phase = status.get('publishing_phase',{}).get('status')
-        print('Facebook publishing phase:',phase)
-        if phase == 'complete': break
-        if phase == 'error' or status.get('video_status') == 'error': raise SystemExit('Facebook processing failed; pending retained')
-        time.sleep(10)
-    else: raise SystemExit('Facebook confirmation timeout; pending retained')
+        else: raise SystemExit('Facebook confirmation timeout')
+    except (Exception, SystemExit):
+        quarantine_pending('Publication request or confirmation failed')
+        output('result', 'unconfirmed')
+        raise
     s.update(used=sorted((set() if new_cycle else used)|{fingerprint(v)}),last=fingerprint(v),day=day,count=(s['count'] if s['day']==day else 0)+1,pending=None)
     save('Record confirmed Facebook Reel')
     output('result','published')
