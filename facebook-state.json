@@ -1,5 +1,6 @@
 {
   "used": [
+    "0b161628f28c18311442bc3149f8196b7bfa5398829498ff18e021445c8b11c0",
     "0d899e9710635075eb3b0fa5d6dda2a2911fa88649418f9687dd4e4fec1a2a2d",
     "2004d8e9e12971f106a5e00228167eb901d9a2bbf0ae2cfbdfb2275aefbe6225",
     "4933491de1a0ed8c6ff1ebc57027ce9fd19f18991e54a0e668344921b71cabd2",
@@ -14,14 +15,10 @@
     "bef9dc6a85c41a2c00341bb74701c3fc4863013eca835bf1481aa79a42c2daa5",
     "e2fc8dc2df04bb973ca06dadc75128c45e7db28e21b6f2897cc7a034e69c123c"
   ],
-  "last": "a252f0c28627d9d5c942fa6e5e4833aaa2552459b22947470730cbe52a1cc3e7",
-  "day": "2026-12-24",
-  "count": 2,
-  "pending": {
-    "fingerprint": "0b161628f28c18311442bc3149f8196b7bfa5398829498ff18e021445c8b11c0",
-    "day": "2026-12-25",
-    "new_cycle": false
-  },
+  "last": "0b161628f28c18311442bc3149f8196b7bfa5398829498ff18e021445c8b11c0",
+  "day": "2026-12-25",
+  "count": 1,
+  "pending": null,
   "unconfirmed": [
     {
       "fingerprint": "62eb3a28e20f27eceebd4b94e051b8d6d3ecf9cccbf346d72d166d7a41954240",
