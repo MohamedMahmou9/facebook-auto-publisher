@@ -15,16 +15,13 @@
     "aac557c74829a0998417967acf4449fc72c80065cf006f2e9478109249418198",
     "abb957a68c0ad6b961ac07c7745055131b8a3510d2bdd6cf4b61fab3b0a1a929",
     "bef9dc6a85c41a2c00341bb74701c3fc4863013eca835bf1481aa79a42c2daa5",
-    "e2fc8dc2df04bb973ca06dadc75128c45e7db28e21b6f2897cc7a034e69c123c"
+    "e2fc8dc2df04bb973ca06dadc75128c45e7db28e21b6f2897cc7a034e69c123c",
+    "e730e54566251fd15cf4e4bcccfe1d30c5b28d927ef2c9719b7ad0af6c0d0e2b"
   ],
-  "last": "02703669501516a928d5e8b4a1c2c8802d5de61fb2f1606454820ecaddba70cb",
+  "last": "e730e54566251fd15cf4e4bcccfe1d30c5b28d927ef2c9719b7ad0af6c0d0e2b",
   "day": "2026-12-26",
-  "count": 1,
-  "pending": {
-    "fingerprint": "e730e54566251fd15cf4e4bcccfe1d30c5b28d927ef2c9719b7ad0af6c0d0e2b",
-    "day": "2026-12-26",
-    "new_cycle": false
-  },
+  "count": 2,
+  "pending": null,
   "unconfirmed": [
     {
       "fingerprint": "62eb3a28e20f27eceebd4b94e051b8d6d3ecf9cccbf346d72d166d7a41954240",
