@@ -1,6 +1,7 @@
 {
   "used": [
     "02703669501516a928d5e8b4a1c2c8802d5de61fb2f1606454820ecaddba70cb",
+    "03ae22afbfd81a6d4952b81a1765ecbaddaed71d8b684f0f101442595ee7bb6e",
     "0b161628f28c18311442bc3149f8196b7bfa5398829498ff18e021445c8b11c0",
     "0d899e9710635075eb3b0fa5d6dda2a2911fa88649418f9687dd4e4fec1a2a2d",
     "2004d8e9e12971f106a5e00228167eb901d9a2bbf0ae2cfbdfb2275aefbe6225",
@@ -21,14 +22,10 @@
     "e730e54566251fd15cf4e4bcccfe1d30c5b28d927ef2c9719b7ad0af6c0d0e2b",
     "ea587f6fe9eeb4428328065063b63d644ce07a67f5f2e7fd27d37a7806f36dd4"
   ],
-  "last": "ea587f6fe9eeb4428328065063b63d644ce07a67f5f2e7fd27d37a7806f36dd4",
+  "last": "03ae22afbfd81a6d4952b81a1765ecbaddaed71d8b684f0f101442595ee7bb6e",
   "day": "2026-12-27",
-  "count": 3,
-  "pending": {
-    "fingerprint": "03ae22afbfd81a6d4952b81a1765ecbaddaed71d8b684f0f101442595ee7bb6e",
-    "day": "2026-12-27",
-    "new_cycle": false
-  },
+  "count": 4,
+  "pending": null,
   "unconfirmed": [
     {
       "fingerprint": "62eb3a28e20f27eceebd4b94e051b8d6d3ecf9cccbf346d72d166d7a41954240",
