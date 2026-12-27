@@ -33,7 +33,7 @@ jobs:
         env:
           MODE: ${{ inputs.mode || 'auto' }}
           FB_ENABLED: ${{ vars.FB_AUTO_ENABLED }}
-          FB_DAILY_LIMIT: ${{ vars.FB_DAILY_LIMIT }}
+          FB_DAILY_LIMIT: '5'
         shell: bash
         run: |
           set -euo pipefail
@@ -52,7 +52,7 @@ jobs:
           GOOGLE_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
           FB_API_VERSION: ${{ vars.FB_API_VERSION }}
-          FB_DAILY_LIMIT: ${{ vars.FB_DAILY_LIMIT }}
+          FB_DAILY_LIMIT: '5'
           FB_CAPTION: ${{ vars.FB_CAPTION }}
           FB_HASHTAGS: ${{ vars.FB_HASHTAGS }}
         shell: bash
