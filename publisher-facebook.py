@@ -29,9 +29,9 @@ def output(key, value):
         f.write(f'{key}={value}\n')
 
 def daily_limit():
-    n = int(os.getenv('FB_DAILY_LIMIT') or '2')
-    if n not in (1, 2):
-        raise SystemExit('FB_DAILY_LIMIT must be 1 or 2')
+    n = int(os.getenv('FB_DAILY_LIMIT') or '5')
+    if n not in (1, 2, 3, 4, 5):
+        raise SystemExit('FB_DAILY_LIMIT must be between 1 and 5')
     return n
 
 def effective_count(s, day):
@@ -44,7 +44,14 @@ def due(s):
     t = now()
     count = effective_count(s, t.date().isoformat())
     minute = t.hour * 60 + t.minute
-    slots = [17*60, 21*60] if daily_limit() == 2 else [21*60]
+    schedules = {
+        1: [21],
+        2: [17, 21],
+        3: [12, 17, 21],
+        4: [9, 12, 17, 21],
+        5: [9, 12, 15, 17, 21],
+    }
+    slots = [hour * 60 for hour in schedules[daily_limit()]]
     return minute <= 23*60+55 and count < sum(minute >= slot for slot in slots)
 
 if '--plan' in sys.argv:
