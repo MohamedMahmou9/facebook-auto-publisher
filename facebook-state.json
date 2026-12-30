@@ -20,6 +20,7 @@
     "818a63180ebdf98f879b3cae767c4422dcca5a804d69f5885c6b77f542b5477f",
     "8444cd5751ed6b31f6b4c434ae5cc9efa2e6e087ed2531788cdc0013fd44359f",
     "846925445ee531e9842f687cdfba4dc3132dea33b9328478d87b1e90e78b86d3",
+    "90cdf2989ff20a6ffe98b89e9eea3eb6c5de1db1b6b81bf26f933c2222d7ed28",
     "9de91e39019cd934f0f61e7dc2c9b15eda2c5a23d1eb9552e8d584e79d590131",
     "a252f0c28627d9d5c942fa6e5e4833aaa2552459b22947470730cbe52a1cc3e7",
     "a4033cfa64013d1f067b8476f7dc8c62fd8516cf3d005359c6466e2230630ea0",
@@ -32,14 +33,10 @@
     "e730e54566251fd15cf4e4bcccfe1d30c5b28d927ef2c9719b7ad0af6c0d0e2b",
     "ea587f6fe9eeb4428328065063b63d644ce07a67f5f2e7fd27d37a7806f36dd4"
   ],
-  "last": "c07bb052556dafe9c9041687946fcc5830f91565671287a821be8ebe44a327ab",
+  "last": "90cdf2989ff20a6ffe98b89e9eea3eb6c5de1db1b6b81bf26f933c2222d7ed28",
   "day": "2026-12-30",
-  "count": 1,
-  "pending": {
-    "fingerprint": "90cdf2989ff20a6ffe98b89e9eea3eb6c5de1db1b6b81bf26f933c2222d7ed28",
-    "day": "2026-12-30",
-    "new_cycle": false
-  },
+  "count": 2,
+  "pending": null,
   "unconfirmed": [
     {
       "fingerprint": "62eb3a28e20f27eceebd4b94e051b8d6d3ecf9cccbf346d72d166d7a41954240",
