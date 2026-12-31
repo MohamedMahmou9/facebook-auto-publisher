@@ -40,7 +40,11 @@
   "last": "e41ba2f9869656dc95c0cd742e2032b4bccd0f9a282690ff3d8aa366e5af37d9",
   "day": "2026-12-31",
   "count": 2,
-  "pending": null,
+  "pending": {
+    "fingerprint": "9878e38092c358737096d86f926caa58f14ab123b6f4a6f506b430222d26a472",
+    "day": "2026-12-31",
+    "new_cycle": false
+  },
   "unconfirmed": [
     {
       "fingerprint": "62eb3a28e20f27eceebd4b94e051b8d6d3ecf9cccbf346d72d166d7a41954240",
