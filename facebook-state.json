@@ -34,6 +34,7 @@
     "b7491c7c19427f3ed837195673b5393738af03d4f165ca289b249420babbe93a",
     "b80cbaa19599a4f97a9520bec78dc5c79df2945989de9ac69626f58dcc2414fc",
     "bbb53da1bdbee9a4f00d1abae8c65a252766117c73ad96b487d2ea7fd547fd61",
+    "be08af868e74dd75b4531e37f7bdd51bb2f7aa388af0654e354d581d4c9f2b34",
     "bef9dc6a85c41a2c00341bb74701c3fc4863013eca835bf1481aa79a42c2daa5",
     "c07bb052556dafe9c9041687946fcc5830f91565671287a821be8ebe44a327ab",
     "e2fc8dc2df04bb973ca06dadc75128c45e7db28e21b6f2897cc7a034e69c123c",
@@ -43,14 +44,10 @@
     "ea587f6fe9eeb4428328065063b63d644ce07a67f5f2e7fd27d37a7806f36dd4",
     "eb2221131889d9c1593a998e1fd9737d081b48c0424044ff1b2e32e1893f7f07"
   ],
-  "last": "b80cbaa19599a4f97a9520bec78dc5c79df2945989de9ac69626f58dcc2414fc",
-  "day": "2027-01-01",
-  "count": 4,
-  "pending": {
-    "fingerprint": "be08af868e74dd75b4531e37f7bdd51bb2f7aa388af0654e354d581d4c9f2b34",
-    "day": "2027-01-02",
-    "new_cycle": false
-  },
+  "last": "be08af868e74dd75b4531e37f7bdd51bb2f7aa388af0654e354d581d4c9f2b34",
+  "day": "2027-01-02",
+  "count": 1,
+  "pending": null,
   "unconfirmed": [
     {
       "fingerprint": "62eb3a28e20f27eceebd4b94e051b8d6d3ecf9cccbf346d72d166d7a41954240",
