@@ -49,7 +49,11 @@
   "last": "60f4933ee857d258d104228b4e306099690ec022328ab750262ff0593b86fd98",
   "day": "2027-01-02",
   "count": 3,
-  "pending": null,
+  "pending": {
+    "fingerprint": "7e55cdc907e68b279111d6980fbb3d066e2969f94d7de7528cec76fdf7a3ea0d",
+    "day": "2027-01-02",
+    "new_cycle": false
+  },
   "unconfirmed": [
     {
       "fingerprint": "62eb3a28e20f27eceebd4b94e051b8d6d3ecf9cccbf346d72d166d7a41954240",
